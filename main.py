@@ -29,6 +29,7 @@ PITCH = (
 
 OUTPUT_PATH = "/output/entry.txt"
 MAX_CHARS = 200
+ENCODING = "utf-8"
 
 
 def main() -> int:
@@ -44,11 +45,16 @@ def main() -> int:
     if not PITCH.strip():
         print("pitch is only whitespace", file=sys.stderr)
         return 1
+    # The judge reads the pitch as one finished sentence, so it must
+    # end with a sentence-ending mark.
+    if PITCH[-1] not in ".!?":
+        print("pitch must end with a sentence-ending mark", file=sys.stderr)
+        return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", os.path.dirname(OUTPUT_PATH))
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding=ENCODING) as f:
         f.write(PITCH)
 
     print(f"wrote {len(PITCH)} characters to {out_path}")

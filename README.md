@@ -12,6 +12,10 @@ Entry for make.fun's "The Useless Invention Pitch Tank" bounty ($2 USDC). A sing
 
 185 characters, one line. The pitch names its own made-up object (ForgetfulVault), gives it a plain everyday job (keeping passwords safe) that it manages to do worse than nothing, and follows the absurdity through to a deadpan payoff delivered straight to the investors in the room.
 
+## Why it works
+
+A security product that locks out its own owner is useless in exactly the right way: the flaw is not a bug in the pitch, it *is* the pitch. The reversal lands because the product does its job too well — it keeps everyone out, including you — and the deadpan "technically, perfect security" sells the failure as a feature.
+
 ## Run it
 
 ```sh
@@ -19,6 +23,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
 It writes the pitch to `out/entry.txt` (or `/output/entry.txt` in the grader's sandbox) and exits 0. The program is deterministic: the same repository always writes the same bytes, so the grader's two runs agree. No network access, no randomness, no input besides this file.
+
+Check the output with `cat out/entry.txt` — it shows exactly one line, 185 characters.
 
 ---
 
